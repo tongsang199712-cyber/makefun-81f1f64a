@@ -1,24 +1,24 @@
-"""Alarm-clock bargaining line, written to the entry file."""
+"""Write the alarm-clock bargaining line to the entry file."""
 
-import os
+from pathlib import Path
 
 LINE = (
-    "Nine minutes, final offer — I'll skip breakfast, shower in four, "
-    "and if I'm late, you tell my boss the blanket took hostages."
+    "Nine more minutes, and tomorrow-me gets up at five, does push-ups, "
+    "and apologizes to you personally."
 )
 
 
-def write_entry():
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        path = os.path.join("output", "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE)
-    print(LINE)
+def main():
+    assert 1 <= len(LINE) <= 160
+    for folder in (Path("/output"), Path("output")):
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "entry.txt").write_text(LINE, encoding="utf-8")
+            return
+        except OSError:
+            continue
+    raise OSError("could not write entry.txt")
 
 
 if __name__ == "__main__":
-    write_entry()
+    main()
