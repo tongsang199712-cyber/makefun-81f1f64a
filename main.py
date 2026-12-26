@@ -1,25 +1,24 @@
-"""One line you say to your alarm clock; writes entry.txt."""
+"""Alarm-clock bargaining line, written to the entry file."""
 
 import os
 
-TEXT = (
-    "Nine more minutes — I'll skip breakfast, shower in four, "
-    "and tomorrow-me can tell our boss today-me got kidnapped by the blanket."
+LINE = (
+    "Nine minutes, final offer — I'll skip breakfast, shower in four, "
+    "and if I'm late, you tell my boss the blanket took hostages."
 )
 
 
-def main() -> None:
+def write_entry():
     try:
         os.makedirs("/output", exist_ok=True)
-        target = "/output/entry.txt"
-        with open(target, "w", encoding="utf-8") as handle:
-            handle.write(TEXT)
+        path = "/output/entry.txt"
     except OSError:
         os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as handle:
-            handle.write(TEXT)
-    print(TEXT)
+        path = os.path.join("output", "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(LINE)
+    print(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
